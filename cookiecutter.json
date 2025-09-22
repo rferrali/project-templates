@@ -1,0 +1,9 @@
+{
+    "templates": {
+        "devcontainer": {
+            "path": "./devcontainer",
+            "title": "devcontainer",
+            "description": "Add the AcademicDocker devcontainer to your project"
+        }
+    }
+}

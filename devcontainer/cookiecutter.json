@@ -1,0 +1,15 @@
+{
+    "image_version": [
+        "4.5.1",
+        "4.5.0",
+        "4.4.3",
+        "4.4.2",
+        "4.4.1",
+        "4.4.0",
+        "latest"
+    ],
+    "_project_name": ".devcontainer",
+    "__prompts__": {
+        "image_version": "Image version (controls the R version used in the project)"
+    }
+}
