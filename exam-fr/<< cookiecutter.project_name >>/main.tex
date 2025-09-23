@@ -1,0 +1,201 @@
+%This file was used. https://math.mit.edu/~psh/exam/examdoc.pdf
+<@ if cookiecutter.answers is true() @>
+\documentclass[11pt, addpoints]{exam}
+% For answers, use the following command.
+% \documentclass[11pt, answers, addpoints]{exam}
+<@ else @>
+\documentclass[11pt]{exam}
+% For answers, use the following command.
+% \documentclass[11pt, answers]{exam}
+<@ endif @>
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathrsfs}
+\usepackage[margin=1in]{geometry}
+\checkboxchar{$\Box$}
+%\usepackage{bbding}
+%\usepackage{pifont}
+\usepackage{wasysym}
+\usepackage[shortlabels]{enumitem}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\usepackage{array} 
+\usepackage{multicol}
+\setlength{\columnsep}{1cm}
+\usepackage{afterpage}
+\usepackage{color} 
+
+\usepackage{tikz}
+\usepackage{blkarray}
+
+
+\newcommand\blankpage{%
+    \null
+    \thispagestyle{empty}%
+    \addtocounter{page}{-1}%
+    \newpage}
+%% https://tex.stackexchange.com/a/203986
+% Create a True-False question format
+\newcommand*{\TrueFalse}[1]{%
+\ifprintanswers
+    \ifthenelse{\equal{#1}{T}}{%
+        \textbf{VRAI}\hspace*{14pt}Faux
+    }{
+        Vrai\hspace*{14pt}\textbf{FAUX}
+    }
+\else
+    {Vrai}\hspace*{20pt}Faux
+\fi
+} 
+%% The following code is based on an answer by Gonzalo Medina
+%% https://tex.stackexchange.com/a/13106/39194
+\newlength\TFlengthA
+\newlength\TFlengthB
+\settowidth\TFlengthA{\hspace*{1.16in}}
+\newcommand\TFQuestion[2]{%
+    \setlength\TFlengthB{\linewidth}
+    \addtolength\TFlengthB{-\TFlengthA}
+    \parbox[t]{\TFlengthA}{\TrueFalse{#1}}\parbox[t]{\TFlengthB}{#2}}
+%%
+
+%%
+\pagestyle{headandfoot}
+%\extraheadheight{.25in}
+\runningheader{\bfseries\large << cookiecutter.subject >>\\ Prof. << cookiecutter.first_name >> << cookiecutter.last_name >>}
+{}
+{Examen Final\\ << cookiecutter.date >> } 
+\firstpagefooter{}{Page \thepage\ / \numpages} %
+\runningfooter{}{Page \thepage\ / \numpages}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\begin{center}
+    \Large << cookiecutter.institution >>\\
+    << cookiecutter.subject >> \\
+    Examen Final\\
+    Date: \enspace << cookiecutter.date >> \\
+    Durée: \enspace << cookiecutter.duration >> \\
+    Enseignant:\enspace Prof. << cookiecutter.first_name >> << cookiecutter.last_name >>
+\end{center}
+<@ if cookiecutter.answers is true() @>
+\begin{center}
+    Numéro d'anonymat\enspace \fillin \hfill Nom:\enspace \hrulefill
+\end{center}
+
+\begin{center}
+    \fbox{\fbox{\parbox{5.5in}{\centering
+                \vspace{0.2in}
+                \textbf{Lire avec attention.}
+                \begin{itemize}
+                    \item Vous disposez de << cookiecutter.duration >> pour compléter cet examen. Ce livret de questions contient \numquestions\ questions, \numpages\ pages (y compris la couverture) pour un total de \numpoints\ points. Vérifiez qu'il ne manque aucune page. NE griffonnez PAS, ne faites PAS de brouillon ni de marques inutiles sur ce livret. Utilisez une feuille séparée pour le brouillon.
+                    \item Toutes les questions sont obligatoires et toutes les notations ont leur signification habituelle. Vous pouvez utiliser directement les résultats standards en écrivant correctement leur énoncé. \textbf{Lisez attentivement les instructions propres à chaque question} avant d’y répondre.
+                    \item Autres instructions ici.
+                \end{itemize}
+            }}}
+\end{center}
+
+\begin{center}
+    \gradetable[v][questions] %vertical
+    %\gradetable[h][questions]  % horizontal
+\end{center}
+\hspace{0.5in}
+<@ endif @>
+\begin{questions}
+    \addpoints
+    \newpage
+
+    \question{Example question}
+    \begin{parts}
+        \part<@ if cookiecutter.answers is true() @>[2]<@ endif @> Example subquestion.
+        \begin{solution}
+            Example solution
+        \end{solution}
+
+        \part<@ if cookiecutter.answers is true() @>[2]<@ endif @> Example subquestion.
+        \begin{solution}
+            Example solution
+        \end{solution}
+    \end{parts}
+
+    % \question<@ if cookiecutter.answers is true() @>[4]<@ endif @> Write the correct solutions in the provided space. No partial credits will be awarded.
+
+    % \question<@ if cookiecutter.answers is true() @>[5]<@ endif @>{Questions à choix multiples. Il peut y avoir une ou plusieurs réponses correctes parmi les quatre choix proposés. Le candidat obtient \textbf{la note maximale s'il/elle sélectionne uniquement toutes les bonnes réponses et aucune mauvaise réponse. Aucun point partiel ne sera attribué.} Sélectionnez la ou les bonnes réponses \textbf{(\CheckedBox)}.
+    % \begin{parts}
+    %     \part Question en un paragraphe \\
+    %     \begin{oneparchoices}
+    %         \choice Option 1.
+    %         \choice Option 2.
+    %         \correctchoice Option 3.
+    %         \choice Option 4.
+    %     \end{oneparchoices}
+    %     \part Deuxième question.
+    %     \begin{choices}
+    %         \choice Option 1.
+    %         \choice Option 2.
+    %         \correctchoice Option 3.
+    %         \choice Option 4.
+    %     \end{choices}
+    %     \part Question à cases à cocher en un paragraphe \\
+    %     \begin{oneparcheckboxes}
+    %         \choice Option 1.
+    %         \choice Option 2.
+    %         \correctchoice Option 3.
+    %         \choice Option 4.
+    %     \end{oneparcheckboxes}
+    %     \part Cases à cocher.
+    %     \begin{checkboxes}
+    %         \choice Option 1.
+    %         \choice Option 2.
+    %         \correctchoice Option 3.
+    %         \choice Option 4.
+    %     \end{checkboxes}
+    % \end{parts}
+    % %Utilisez https://math.mit.edu/~psh/exam/examdoc.pdf 
+    % }
+    % \question<@ if cookiecutter.answers is true() @>[5]<@ endif @>{Indiquez pour chacune des affirmations suivantes si elle est \fbox{VRAIE} ou \fbox{FAUSSE}. \textbf{Un point sera attribué pour chaque réponse correcte, et 0,5 point sera retiré pour chaque mauvaise réponse.} Les questions non tentées rapporteront zéro point. Les questions marquées à la fois Vrai et Faux seront considérées comme des réponses incorrectes.
+    % \begin{parts} 
+    %    \part \TFQuestion{F}{Question 1} 
+    %    \part \TFQuestion{F}{Question 2} 
+    % \end{parts} 
+    % } 
+    % \question<@ if cookiecutter.answers is true() @>[5]<@ endif @>{Complétez les blancs.
+    % \begin{parts}
+    %     \part \fillin[France] est mon pays.
+    %     \part Tous les \fillin[Français] sont mes frères et sœurs.
+
+    % \end{parts}
+    %     }
+
+    % \question<@ if cookiecutter.answers is true() @>[5]<@ endif @>{Question with answer line on the right side.
+    % \begin{parts}
+    %     \part Question 1 \answerline
+    %     \part Question 2 \answerline
+    % \end{parts}
+    % }
+
+    % \newpage
+    % \question<@ if cookiecutter.answers is true() @>[5]<@ endif @>{Écrivez les solutions correctes dans l’espace prévu. Aucun point partiel ne sera attribué.
+    % \begin{parts}
+    %     \part Question 1: Leaving blank space for a solution.
+    %     \vspace*{\stretch{1}}
+    %     \part Question 2: Make an empty box for the solution.
+    %     \makeemptybox{\stretch{1}}
+    %     \part Question 3: Printing line space.
+    %     \fillwithlines{\stretch{1}}
+    %     \part Question 4: Dotted line for the solution.
+    %     \fillwithdottedlines{\stretch{1}}
+    %     \part Question 5: Grid for solution\fillwithgrid{\stretch{1}}
+    % \end{parts}
+    % } \label{que-4}
+    % \newpage
+    % \question{Use this if a separate answer sheet is provided. Observe points are in subquestion, not in question.
+    % \begin{parts}
+    %     \part<@ if cookiecutter.answers is true() @>[2]<@ endif @> Subquestion 1.
+    %     \vspace{\stretch{1}}
+    %     \part<@ if cookiecutter.answers is true() @>[3]<@ endif @> Subquestion 2.
+    %     \makeemptybox{\stretch{2}}
+    % \end{parts}
+    % }
+\end{questions}
+\end{document}

@@ -4,6 +4,31 @@
             "path": "./devcontainer",
             "title": "devcontainer",
             "description": "Add the AcademicDocker devcontainer to your project"
+        },
+        "article": {
+            "path": "./article",
+            "title": "Article",
+            "description": "A template for a research article"
+        },
+        "appendix": {
+            "path": "./appendix",
+            "title": "Appendix",
+            "description": "A template for an external appendix to a research article"
+        },
+        "exam": {
+            "path": "./exam",
+            "title": "Exam",
+            "description": "A template for an exam"
+        },
+        "exam-fr": {
+            "path": "./exam-fr",
+            "title": "Examen",
+            "description": "exam template, French"
+        },
+        "presentation": {
+            "path": "./presentation",
+            "title": "Presentation",
+            "description": "A template for a presentation"
         }
     }
 }

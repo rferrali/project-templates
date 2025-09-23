@@ -1,0 +1,28 @@
+{
+    "project_name": "exam",
+    "subject": "Economie",
+    "duration": "2 heures",
+    "date": "1er Décembre, 2024",
+    "first_name": "Romain",
+    "last_name": "Ferrali",
+    "institution": "Aix-Marseille Université",
+    "graded": false,
+    "_jinja2_env_vars": {
+        "variable_start_string": "<<",
+        "variable_end_string": ">>",
+        "comment_start_string": "<#",
+        "comment_end_string": "#>",
+        "block_start_string": "<@",
+        "block_end_string": "@>"
+    },
+    "__prompts__": {
+        "project_name": "Project name (used to create the project's directory)",
+        "subject": "Exam subject",
+        "duration": "Exam duration",
+        "date": "Exam date",
+        "graded": "Is this graded?",
+        "first_name": "Professor's first name",
+        "last_name": "Professor's last name",
+        "institution": "Professor's institution"
+    }
+}
