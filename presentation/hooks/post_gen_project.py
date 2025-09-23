@@ -6,7 +6,7 @@ if assets:
     os.makedirs("assets/tables")
     os.makedirs("assets/figures")
 if not bib:
-    os.remove("references.bib")
+    os.remove("library.bib")
 else: 
     os.makedirs("static")
 if gitignore:
