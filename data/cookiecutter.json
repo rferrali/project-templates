@@ -1,0 +1,17 @@
+{
+    "project_name": "Data Project",
+    "__project_slug": "{{ cookiecutter.project_name|lower|replace(' ', '-') }}",
+    "first_name": "Romain",
+    "last_name": "Ferrali",
+    "email": "romain.ferrali@univ-amu.fr",
+    "institution": "Aix-Marseille University, CNRS, AMSE, France",
+    "use_stata": true,
+    "__prompts__": {
+        "project_name": "Project name (feel free to capitalize and use spaces; we will sanitize when creating the project's directory)",
+        "first_name": "Author's first name",
+        "last_name": "Author's last name",
+        "email": "Author's email",
+        "institution": "Author's institution",
+        "use_stata": "Use Stata?"
+    }
+}
