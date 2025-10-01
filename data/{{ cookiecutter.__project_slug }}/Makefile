@@ -42,7 +42,7 @@ all: $(PDF_FILES)
 	@quarto render $<
 	@echo ✅ $(GREEN_START)Done!$(GREEN_END)
 {% if cookiecutter.use_stata %}
-./bin/src/analysis/%.log: ./src/analysis/%.do $(STATA_DATA) {% if cookiecutter.use_r %}$(R_DATA) $(R_LIBS){% endif %}
+./bin/src/analysis/%.log: ./src/analysis/%.do $(STATA_DATA) $(R_DATA) $(R_LIBS)
 	@echo 📊 $(GREEN_START)Running analysis: $<...$(GREEN_END)
 	@stata-mp -b do $<
 	@mv $(notdir $@) $@

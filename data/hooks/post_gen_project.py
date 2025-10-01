@@ -1,5 +1,4 @@
 import os
-import shutil
 from cookiecutter.main import cookiecutter
 import subprocess
 
@@ -7,7 +6,6 @@ import subprocess
 use_stata = '{{ cookiecutter.use_stata }}' == 'True'
 
 # create directories
-shutil.copyfile('.devcontainer/devcontainer.json', '.devcontainer/devcontainer.json.example')
 os.makedirs("assets/tables")
 os.makedirs("assets/figures")
 os.makedirs("bin/tex")
@@ -15,6 +13,18 @@ os.makedirs("bin/src/data")
 os.makedirs("bin/src/analysis")
 os.makedirs("data")
 os.makedirs("tex")
+
+
+# create devcontainer template
+cookiecutter(
+    'gh:rferrali/project-templates',
+    output_dir=".",
+    no_input=True,
+    directory='./devcontainer',
+    extra_context={
+        'image_version': '{{ cookiecutter.image_version }}'
+    }
+)
 
 # create latex templates
 cookiecutter(

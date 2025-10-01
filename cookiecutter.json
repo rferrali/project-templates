@@ -1,34 +1,39 @@
 {
     "templates": {
-        "devcontainer": {
-            "path": "./devcontainer",
-            "title": "devcontainer",
-            "description": "Add the AcademicDocker devcontainer to your project"
+        "data": {
+            "path": "./data",
+            "title": "project - Data",
+            "description": "A data science project structure"
         },
         "article": {
             "path": "./article",
-            "title": "Article",
+            "title": "tex - Article",
             "description": "A template for a research article"
         },
         "appendix": {
             "path": "./appendix",
-            "title": "Appendix",
+            "title": "tex - Appendix",
             "description": "A template for an external appendix to a research article"
         },
         "exam": {
             "path": "./exam",
-            "title": "Exam",
+            "title": "tex - Exam",
             "description": "A template for an exam"
         },
         "exam-fr": {
             "path": "./exam-fr",
-            "title": "Examen",
+            "title": "tex - Examen",
             "description": "exam template, French"
         },
         "presentation": {
             "path": "./presentation",
-            "title": "Presentation",
+            "title": "tex - Presentation",
             "description": "A template for a presentation"
+        },
+        "devcontainer": {
+            "path": "./devcontainer",
+            "title": "dev - Devcontainer",
+            "description": "Add the AcademicDocker devcontainer to your project"
         }
     }
 }

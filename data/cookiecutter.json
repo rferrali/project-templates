@@ -1,17 +1,27 @@
 {
     "project_name": "Data Project",
     "__project_slug": "{{ cookiecutter.project_name|lower|replace(' ', '-') }}",
+    "image_version": [
+        "4.5.1",
+        "4.5.0",
+        "4.4.3",
+        "4.4.2",
+        "4.4.1",
+        "4.4.0",
+        "latest"
+    ],
+    "use_stata": true,
     "first_name": "Romain",
     "last_name": "Ferrali",
     "email": "romain.ferrali@univ-amu.fr",
     "institution": "Aix-Marseille University, CNRS, AMSE, France",
-    "use_stata": true,
     "__prompts__": {
         "project_name": "Project name (feel free to capitalize and use spaces; we will sanitize when creating the project's directory)",
         "first_name": "Author's first name",
         "last_name": "Author's last name",
         "email": "Author's email",
         "institution": "Author's institution",
-        "use_stata": "Use Stata?"
+        "use_stata": "Use Stata?",
+        "image_version": "Image version (controls the R version used in the project)"
     }
 }
